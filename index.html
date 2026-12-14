@@ -89,8 +89,13 @@ nav .btn:hover{color:#fff}
 .note{margin-top:30px;font-size:.92rem;color:var(--mute)}
 /* consulta */
 .visit{background:#fff;color:var(--ink)}
-.visit .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
-.visit img{width:100%;height:auto}
+.visit .wrap{display:grid;grid-template-columns:1.1fr 1fr;column-gap:48px;align-items:start}
+.visit-txt{display:contents}
+.visit-txt h2{grid-column:2;grid-row:1}
+.visit-txt ol{grid-column:2;grid-row:2}
+.visit-txt .cta{grid-column:2;grid-row:3}
+.visit-ph{grid-column:1;grid-row:1/3;position:relative;align-self:stretch;margin:0}
+.visit-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
 .visit ol{list-style:none;padding:0;counter-reset:s}
 .visit li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
 .visit li::before{content:counter(s);font:500 1.7rem Newsreader,Georgia,serif;color:var(--gold)}
@@ -134,7 +139,11 @@ footer{position:relative}
 @media(max-width:860px){
  section{padding:64px 0}
  nav a:not(.btn){display:none}
- .about,.visit .wrap,.contact{grid-template-columns:1fr;gap:36px}
+ .about,.contact{grid-template-columns:1fr;gap:36px}
+ .visit .wrap{grid-template-columns:1fr;row-gap:28px}
+ .visit-ph{grid-column:1;grid-row:auto;aspect-ratio:1056/949}
+ .visit-txt h2,.visit-txt ol,.visit-txt .cta{grid-column:1;grid-row:auto}
+ .visit-ph img{-webkit-mask-image:none;mask-image:none;border-radius:0}
  .hero-main{grid-template-columns:96px 1fr;column-gap:18px;max-width:none;padding:32px 0 28px}
  .hero-logo-wrap{grid-row:1;min-height:0}
  .hero-head{grid-column:2}
@@ -144,8 +153,10 @@ footer{position:relative}
  .hero .body{max-width:none}
  .cta .btn{width:100%;justify-content:center}
  .hero-ph{position:relative;top:auto;right:auto;bottom:auto;width:100%;margin:0 -24px 0 0}
- .hero-ph img{height:auto;aspect-ratio:4/3;object-position:center top;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%)}
- .hero .wrap{padding-bottom:0}
+ .hero-ph img{height:auto;aspect-ratio:4/3;object-position:center top;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
+ .hero .wrap{display:flex;flex-direction:column;padding-bottom:0}
+ .hero-ph{order:-1}
+ .hero-main{order:1}
  .brand small{font-size:.7rem}
  .brand b{font-size:.95rem}
  .pics{grid-template-columns:1fr;grid-auto-rows:240px}
@@ -159,7 +170,7 @@ footer{position:relative}
 <body>
 <header>
  <div class="wrap bar">
-  <a class="brand" href="#topo"><img src="img/marca.png" alt="Logo: silhueta feminina" width="31" height="58"><span><b>Dr. Américo Gonçalves<br>dos Santos Filho</b><small>Cirurgia Plástica<br>CRM/SP: 50.623 | RQE:46543</small></span></a>
+  <a class="brand" href="#topo"><img src="img/marca.png" alt="Logo: silhueta feminina" width="31" height="58"><span><b>Dr. Américo Gonçalves<br>dos Santos Filho</b><small>Cirurgia Plástica<br>CRM/SP: 50.623 | RQE: 46.543</small></span></a>
   <nav aria-label="Principal">
    <a href="#sobre">Trajetória</a><a href="#procedimentos">Procedimentos</a><a href="#consulta">Consulta</a><a href="#contato">Contato</a>
   </nav>
@@ -172,7 +183,7 @@ footer{position:relative}
   <div class="hero-main">
    <div class="hero-logo-wrap"><img class="hero-logo" src="img/marca.png" alt="Logo do consultório do Dr. Américo: silhueta feminina" width="300" height="568" fetchpriority="high"></div>
    <div class="hero-head">
-    <p class="eyebrow">Cirurgia plástica em Marília-SP</p>
+    <p class="eyebrow">Cirurgia plástica<br>em Marília-SP</p>
     <h1>Mais que mãos talentosas, <em>mãos experientes.</em></h1>
     <p class="sub">Membro Titular da Sociedade Brasileira de Cirurgia Plástica</p>
    </div>
@@ -224,8 +235,8 @@ footer{position:relative}
 
 <section id="consulta" class="visit">
  <div class="wrap">
-  <img src="img/consulta-dr.jpg" alt="Dr. Américo sorrindo, sentado à mesa do consultório" width="1056" height="949" loading="lazy">
-  <div>
+  <figure class="visit-ph"><img src="img/consulta-dr.jpg" alt="Dr. Américo sorrindo, sentado à mesa do consultório" width="1056" height="949" loading="lazy"></figure>
+  <div class="visit-txt">
    <h2>Como é a primeira consulta</h2>
    <ol>
     <li><div><b>Escuta</b><span>Você conta suas queixas, expectativas e o que deseja mudar, sem pressa.</span></div></li>
@@ -253,7 +264,7 @@ footer{position:relative}
 <section class="space" aria-label="Consultório">
  <div class="wrap">
   <h2>O consultório, no coração de Marília/SP</h2>
-  <p class="lead">Um espaço pensado para você chegar com tranquilidade e ser recebido com carinho. Em Marília, o cuidado começa na porta de entrada. <b>Estacionamento para pacientes no local.</b></p>
+  <p class="lead">Um espaço pensado para você chegar com tranquilidade e ser recebido com carinho. O cuidado começa na porta de entrada, com estacionamento gratuito para pacientes no local.</p>
   <div class="pics">
    <figure><img src="img/fachada-estacionamento.jpg" alt="Fachada do consultório na Rua Bororós, 101, Marília, com estacionamento para pacientes" width="864" height="607" loading="lazy"><figcaption>Fachada do consultório, com estacionamento para pacientes</figcaption></figure>
    <figure><img src="img/sala.jpg" alt="Recepção e sala de espera do consultório" width="1100" height="619" loading="lazy"><figcaption>Recepção e sala de espera</figcaption></figure>
@@ -286,10 +297,10 @@ footer{position:relative}
 
 <footer>
  <div class="wrap">
-  <p class="id">Dr. Américo Gonçalves dos Santos Filho · Cirurgia Plástica · CRM-SP 50.623 · RQE nº 46543</p>
-  <p>Membro Titular da Sociedade Brasileira de Cirurgia Plástica. Responsável médico: Dr. Américo Gonçalves dos Santos Filho.</p>
-  <p>Conteúdo informativo, elaborado conforme as normas de publicidade médica do Conselho Federal de Medicina. Não substitui consulta médica. Não divulgamos preços, promoções nem resultados de pacientes.</p>
-  <p>© <span id="ano">2026</span> Dr. Américo Gonçalves dos Santos Filho. Todos os direitos reservados.</p>
+  <p class="id">Dr. Américo Gonçalves dos Santos Filho · Cirurgia Plástica · CRM-SP 50.623 · RQE: 46.543</p>
+  <p>Membro Titular da Sociedade Brasileira de Cirurgia Plástica.</p>
+  <p>O conteúdo desse site é informativo, elaborado conforme as normas de publicidade médica do Conselho Federal de Medicina.<br>Não substitui consulta médica. Não divulgamos preços, promoções nem resultados de pacientes.</p>
+  <p>© <span id="ano">2026</span> Dr. Américo Gonçalves dos Santos Filho.<br>Todos os direitos reservados.</p>
  </div>
 </footer>
 <a class="fab" href="https://wa.me/5514991537159?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
