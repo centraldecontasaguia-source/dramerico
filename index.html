@@ -35,6 +35,12 @@ section{padding:88px 0}
 .btn.ghost:hover{background:#111;color:#fff}
 .btn.wa{background:var(--wa);border-color:var(--wa)}
 .btn.wa:hover{background:#136B3A;border-color:#136B3A}
+.btn.gold{background:#E3B422;border-color:#E3B422;color:#111}
+.btn.gold:hover{background:#CFA01A;border-color:#CFA01A;color:#111}
+.btn svg{width:26px;height:26px;flex:none;fill:#0B7A3A}
+.btn.gold b{display:block;font-weight:600;line-height:1.15}
+.btn.gold small{display:block;font-size:.8rem;font-weight:500;line-height:1.15}
+.btn .tx{display:flex;flex-direction:column;text-align:left}
 /* topo */
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding-top:6px;padding-bottom:6px}
@@ -49,18 +55,20 @@ nav .btn{padding:9px 20px;font-size:.92rem;color:#fff}
 nav .btn:hover{color:#fff}
 /* hero */
 .hero{background:#fff;color:var(--ink);padding:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:end}
-.hero-main{display:flex;align-items:center;gap:30px;padding:56px 0;align-self:center}
-.hero-logo{height:270px;width:auto;flex:none}
+.hero .wrap{position:relative}
+.hero-main{position:relative;z-index:2;display:grid;grid-template-columns:230px 1fr;column-gap:30px;max-width:780px;padding:56px 0 64px}
+.hero-logo-wrap{grid-column:1;grid-row:1/3;position:relative;min-height:300px}
+.hero-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center}
+.hero-head{grid-column:2;grid-row:1}
+.hero-body{grid-column:2;grid-row:2}
 .hero .eyebrow{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:14px}
-.hero h1{font-size:clamp(2.1rem,4.1vw,3.2rem);margin-bottom:.5em}
+.hero h1{font-size:clamp(2.1rem,4.1vw,3.2rem);margin-bottom:.35em}
 .hero h1 em{font-style:normal;color:var(--red)}
-.hero p{color:#3A3E44;max-width:34em;font-size:1.12rem}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.hero-ph{align-self:end}
-.hero-ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:68% 12%;border-radius:18px 18px 0 0;display:block}
-.seal{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:.95rem;color:#111;font-weight:500}
-.seal span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:10px}
+.hero .sub{font:500 1.18rem/1.35 Newsreader,Georgia,serif;color:var(--navy);margin:0 0 .9em;max-width:22em}
+.hero .body{color:#3A3E44;max-width:27em;font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-ph{position:absolute;right:0;top:56px;bottom:0;width:min(660px,60%);z-index:1}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 24%);mask-image:linear-gradient(to right,transparent 0,#000 24%)}
 /* sobre */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .about p{color:#3A3E44}
@@ -72,6 +80,7 @@ nav .btn:hover{color:#fff}
 /* procedimentos */
 .proc{background:#fff}
 .lead{max-width:40em;color:var(--mute);margin-bottom:44px}
+.proc .lead{max-width:60em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid var(--line)}
 .grid>div{padding:30px 28px 30px 0;border-bottom:1px solid var(--line)}
 .grid ul{list-style:none;padding:0;color:#3A3E44;font-size:.97rem}
@@ -81,7 +90,7 @@ nav .btn:hover{color:#fff}
 /* consulta */
 .visit{background:#fff;color:var(--ink)}
 .visit .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
-.visit img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;object-position:center 20%}
+.visit img{width:100%;height:auto}
 .visit ol{list-style:none;padding:0;counter-reset:s}
 .visit li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
 .visit li::before{content:counter(s);font:500 1.7rem Newsreader,Georgia,serif;color:var(--gold)}
@@ -96,9 +105,8 @@ nav .btn:hover{color:#fff}
 /* consultório */
 .space{background:#fff}
 .space .lead{margin-bottom:34px}
-.pics{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:240px 240px;gap:20px}
+.pics{display:grid;grid-template-columns:1.2fr 1fr;grid-auto-rows:340px;gap:20px}
 .pics figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:#eceef0}
-.pics .big{grid-row:1/3}
 .pics img{width:100%;height:100%;object-fit:cover;display:block}
 .pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:#fff;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.62))}
 /* contato */
@@ -108,9 +116,11 @@ nav .btn:hover{color:#fff}
 .contact dd{color:#3A3E44}
 .contact a{text-decoration-color:var(--gold);text-underline-offset:4px}
 .box{background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);padding:40px;border-radius:8px;align-self:start}
-.box p{color:#3A3E44;margin:10px 0 26px}
+.box p{color:#3A3E44;margin:10px 0 24px}
+.bookings{display:grid;gap:12px}
+.bookings .btn{justify-content:flex-start;padding:13px 24px}
 /* rodapé */
-footer{background:#fff;color:var(--mute);padding:44px 0 120px;font-size:.9rem;border-top:1px solid var(--line)}
+footer{background:#fff;color:var(--mute);padding:44px 0 100px;font-size:.9rem;border-top:1px solid var(--line)}
 footer .id{color:#111;font-weight:600;margin-bottom:8px}
 footer p+p{margin-top:12px}
 
@@ -118,33 +128,30 @@ section+section{position:relative}
 section+section::before,footer::before{content:"";position:absolute;top:-13px;left:0;right:0;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' width='120' height='26' fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M0 7Q15-1 30 7T60 7T90 7T120 7' stroke='%23E3B422'/%3E%3Cpath d='M0 13Q15 5 30 13T60 13T90 13T120 13' stroke='%23D98F7D'/%3E%3Cpath d='M0 19Q15 11 30 19T60 19T90 19T120 19' stroke='%23B3201F'/%3E%3C/svg%3E") repeat-x center}
 footer{position:relative}
 .hero{border-bottom:1px solid var(--line)}
-.dock{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.dock .btn{padding:12px 20px;font-size:.93rem;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.22);color:#fff}
-.dock .btn:hover{color:#fff}
-.dock .btn svg{width:26px;height:26px;flex:none;fill:#fff}
-.dock .btn span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
-.dock .btn small{font-size:.8rem;font-weight:500}
-@media(max-width:860px){
- .dock{left:10px;right:10px;bottom:10px;flex-direction:row;gap:8px}
- .dock .btn{flex:1;padding:10px 6px;font-size:.78rem;line-height:1.2;text-align:center;border-radius:14px;gap:6px}
- .dock .btn svg{width:18px;height:18px}
- .dock .btn b{white-space:nowrap;font-size:.74rem}
- .dock .btn small{font-size:.7rem}
-}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:#1FA855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.fab:hover{background:#178A45;transform:scale(1.06)}
+.fab svg{width:36px;height:36px;fill:#fff}
 @media(max-width:860px){
  section{padding:64px 0}
  nav a:not(.btn){display:none}
- .hero .wrap,.about,.visit .wrap,.contact{grid-template-columns:1fr;gap:36px}
- .hero .wrap{min-height:0}
- .hero-main{flex-direction:column;align-items:flex-start;gap:22px;padding:40px 0 0}
- .hero-logo{height:170px}
- .hero-ph{max-width:100%;margin:0 auto}
- .hero-ph img{aspect-ratio:4/3;object-position:center 20%}
+ .about,.visit .wrap,.contact{grid-template-columns:1fr;gap:36px}
+ .hero-main{grid-template-columns:96px 1fr;column-gap:18px;max-width:none;padding:32px 0 28px}
+ .hero-logo-wrap{grid-row:1;min-height:0}
+ .hero-head{grid-column:2}
+ .hero-body{grid-column:1/3;grid-row:2;margin-top:18px}
+ .hero h1{font-size:clamp(1.8rem,7.4vw,2.3rem)}
+ .hero .sub{font-size:1.05rem}
+ .hero .body{max-width:none}
+ .cta .btn{width:100%;justify-content:center}
+ .hero-ph{position:relative;top:auto;right:auto;bottom:auto;width:100%;margin:0 -24px 0 0}
+ .hero-ph img{height:auto;aspect-ratio:4/3;object-position:center top;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%)}
+ .hero .wrap{padding-bottom:0}
  .brand small{font-size:.7rem}
  .brand b{font-size:.95rem}
- .visit img{aspect-ratio:4/3}
- .pics{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:240px}
- .pics .big{grid-row:auto}
+ .pics{grid-template-columns:1fr;grid-auto-rows:240px}
+ .fab{right:14px;bottom:14px;width:56px;height:56px}
+ .fab svg{width:32px;height:32px}
+ .bookings .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -163,16 +170,18 @@ footer{position:relative}
 <section class="hero" aria-label="Apresentação">
  <div class="wrap">
   <div class="hero-main">
-   <img class="hero-logo" src="img/marca.png" alt="Logo do consultório do Dr. Américo: silhueta feminina" width="150" height="280" fetchpriority="high">
-   <div class="hero-text">
+   <div class="hero-logo-wrap"><img class="hero-logo" src="img/marca.png" alt="Logo do consultório do Dr. Américo: silhueta feminina" width="300" height="568" fetchpriority="high"></div>
+   <div class="hero-head">
     <p class="eyebrow">Cirurgia plástica em Marília-SP</p>
     <h1>Mais que mãos talentosas, <em>mãos experientes.</em></h1>
-    <p>Quase 40 anos de cirurgia plástica. Aqui, cada paciente é ouvido com atenção e recebe a orientação de quem já realizou mais de 3 mil cirurgias.</p>
+    <p class="sub">Membro Titular da Sociedade Brasileira de Cirurgia Plástica</p>
+   </div>
+   <div class="hero-body">
+    <p class="body">Quase 40 anos de cirurgia plástica. Aqui, cada paciente é ouvido com atenção e recebe a orientação de quem já realizou mais de 3 mil cirurgias.</p>
     <div class="cta">
-     <a class="btn wa" href="https://wa.me/5514991537159?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico%20e%20gostaria%20de%20agendar%20uma%20%2Aconsulta%20presencial%2A." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+     <a class="btn gold" href="#contato">Agende Sua Consulta</a>
      <a class="btn ghost" href="#procedimentos">Conhecer os procedimentos</a>
     </div>
-    <div class="seal"><span>Membro Titular da SBCP</span><span>Quase 40 anos de cirurgia plástica</span><span>Mais de 3 mil cirurgias plásticas</span></div>
    </div>
   </div>
   <div class="hero-ph">
@@ -186,15 +195,15 @@ footer{position:relative}
   <div>
    <h2>Uma carreira dedicada exclusivamente à cirurgia plástica</h2>
    <p>O Dr. Américo Gonçalves dos Santos Filho formou-se em Medicina em Marília, concluiu a residência em cirurgia geral e, em 1989, obteve o título de Especialista em Cirurgia Plástica pela Associação Médica Brasileira e pela Sociedade Brasileira de Cirurgia Plástica.</p>
-   <p>Desde então, são quase quatro décadas atuando somente nesta especialidade, com mais de 3 mil cirurgias plásticas realizadas. Hoje é Membro Titular da SBCP e atende em Marília, interior de São Paulo.</p>
    <p>Para ele, experiência significa também saber orientar com clareza e honestidade: explicar as opções, os riscos e a recuperação para que cada paciente decida com segurança.</p>
   </div>
   <ol class="tl" aria-label="Formação e títulos">
    <li><b>1984</b><span>Graduação em Medicina, Faculdade de Medicina de Marília</span></li>
-   <li><b>1985–1987</b><span>Residência em cirurgia geral, Hospital de Clínicas de Marília</span></li>
+   <li><b>1987</b><span>Residência em cirurgia geral, Hospital de Clínicas de Marília</span></li>
    <li><b>1989</b><span>Título de Especialista em Cirurgia Plástica (AMB/SBCP), com formação junto ao saudoso Dr. Ivo Pitangui</span></li>
    <li><b>2000</b><span>Membro Associado do Colégio Brasileiro de Cirurgiões</span></li>
    <li><b>2014</b><span>Membro Titular da Sociedade Brasileira de Cirurgia Plástica</span></li>
+   <li><b id="ano2">2026</b><span>Em plena atividade em Marília, atendendo cada paciente com atenção individual e acompanhando a evolução da cirurgia plástica.</span></li>
   </ol>
  </div>
 </section>
@@ -202,20 +211,20 @@ footer{position:relative}
 <section id="procedimentos" class="proc">
  <div class="wrap">
   <h2>Procedimentos</h2>
-  <p class="lead">Cirurgias do rosto, das mamas e do corpo, além de tratamentos de harmonização. Cada caso é avaliado individualmente em consulta, e a indicação é sempre do médico.</p>
+  <p class="lead">Cirurgias do rosto, das mamas e do corpo, além de tratamentos de harmonização.<br>Cada caso é avaliado individualmente em consulta, e a indicação é sempre do médico.<br>Todo procedimento cirúrgico envolve riscos, e os resultados variam de pessoa para pessoa.</p>
   <div class="grid">
    <div><h3>Face e pescoço</h3><ul><li>Ritidoplastia (lifting facial)</li><li>Blefaroplastia (pálpebras)</li><li>Rinoplastia</li><li>Otoplastia</li><li>Mentoplastia</li><li>Lifting de sobrancelhas e testa</li><li>Lipoaspiração de papada e pescoço</li><li>Lipoenxertia facial</li><li>Lipo de alta definição (Lipo HD)</li></ul></div>
    <div><h3>Mamas</h3><ul><li>Aumento de mama com prótese</li><li>Mastopexia (lifting das mamas)</li><li>Mastopexia com prótese</li><li>Mamoplastia redutora</li><li>Troca e retirada de próteses</li><li>Ginecomastia</li></ul></div>
    <div><h3>Corpo</h3><ul><li>Lipoaspiração e lipoescultura</li><li>Abdominoplastia e miniabdominoplastia</li><li>Lipoabdominoplastia</li><li>Braquioplastia (braços)</li><li>Cruroplastia (coxas)</li><li>Gluteoplastia com prótese</li><li>Lipoenxertia e lifting de glúteos</li><li>Contorno pós-bariátrico</li><li>Lifting corporal</li></ul></div>
    <div><h3>Harmonização e cabelo</h3><ul><li>Toxina botulínica</li><li>Preenchimento com ácido hialurônico</li><li>Transplante capilar</li></ul></div>
   </div>
-  <p class="note">As informações deste site têm caráter educativo e não substituem a consulta médica. Todo procedimento cirúrgico envolve riscos, e os resultados variam de pessoa para pessoa.</p>
+  <p class="note">As informações deste site têm caráter educativo e não substituem a consulta médica.</p>
  </div>
 </section>
 
 <section id="consulta" class="visit">
  <div class="wrap">
-  <img src="img/acolhimento.jpg" alt="Dr. Américo em atendimento no consultório" width="900" height="1600" loading="lazy">
+  <img src="img/consulta-dr.jpg" alt="Dr. Américo sorrindo, sentado à mesa do consultório" width="1056" height="949" loading="lazy">
   <div>
    <h2>Como é a primeira consulta</h2>
    <ol>
@@ -224,7 +233,7 @@ footer{position:relative}
     <li><div><b>Orientação clara</b><span>Explicação das opções, dos riscos, da recuperação e do que é possível esperar.</span></div></li>
     <li><div><b>Decisão com tempo</b><span>A decisão é sua, tomada com informação e sem qualquer pressão.</span></div></li>
    </ol>
-   <div class="cta"><a class="btn wa" href="https://wa.me/5514991537159?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico%20e%20gostaria%20de%20agendar%20uma%20%2Aconsulta%20presencial%2A." target="_blank" rel="noopener">Agendar minha consulta</a></div>
+   <div class="cta"><a class="btn gold" href="#contato">Agende Sua Consulta</a></div>
   </div>
  </div>
 </section>
@@ -246,9 +255,8 @@ footer{position:relative}
   <h2>O consultório, no coração de Marília/SP</h2>
   <p class="lead">Um espaço pensado para você chegar com tranquilidade e ser recebido com carinho. Em Marília, o cuidado começa na porta de entrada. <b>Estacionamento para pacientes no local.</b></p>
   <div class="pics">
-   <figure class="big"><img src="img/fachada-estacionamento.jpg" alt="Fachada do consultório na Rua Bororós, 101, Marília, com estacionamento para pacientes" width="864" height="607" loading="lazy"><figcaption>Fachada do consultório, com estacionamento para pacientes</figcaption></figure>
-   <figure><img src="img/sala.jpg" alt="Sala de espera do consultório" width="1100" height="619" loading="lazy"><figcaption>Sala de espera</figcaption></figure>
-   <figure><img src="img/consulta.jpg" alt="Dr. Américo em seu consultório" width="1100" height="749" loading="lazy"><figcaption>O consultório do Dr. Américo</figcaption></figure>
+   <figure><img src="img/fachada-estacionamento.jpg" alt="Fachada do consultório na Rua Bororós, 101, Marília, com estacionamento para pacientes" width="864" height="607" loading="lazy"><figcaption>Fachada do consultório, com estacionamento para pacientes</figcaption></figure>
+   <figure><img src="img/sala.jpg" alt="Recepção e sala de espera do consultório" width="1100" height="619" loading="lazy"><figcaption>Recepção e sala de espera</figcaption></figure>
   </div>
  </div>
 </section>
@@ -266,7 +274,11 @@ footer{position:relative}
   <div class="box">
    <h3>Fale com a equipe do consultório</h3>
    <p>Envie uma mensagem e nossa equipe responde para organizar o melhor horário para sua avaliação.</p>
-   <a class="btn wa" href="https://wa.me/5514991537159?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico%20e%20gostaria%20de%20agendar%20uma%20%2Aconsulta%20presencial%2A." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+   <div class="bookings">
+    <a class="btn gold" href="https://wa.me/5514991537159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico%20e%20desejo%20marcar%20uma%20%2Apr%C3%A9-consulta%20online%2A" target="_blank" rel="noopener" aria-label="WhatsApp: pré-consulta on-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="tx"><b>Pré-Consulta</b><small>On-line</small></span></a>
+    <a class="btn gold" href="https://wa.me/5514991537159?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico%20e%20gostaria%20de%20agendar%20uma%20%2Aconsulta%20presencial%2A." target="_blank" rel="noopener" aria-label="WhatsApp: consulta presencial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="tx"><b>Consulta</b><small>Presencial</small></span></a>
+    <a class="btn gold" href="tel:+551434133727" aria-label="Ligar para o consultório"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span class="tx"><b>Ligue e agende sua consulta</b></span></a>
+   </div>
   </div>
  </div>
 </section>
@@ -280,11 +292,7 @@ footer{position:relative}
   <p>© <span id="ano">2026</span> Dr. Américo Gonçalves dos Santos Filho. Todos os direitos reservados.</p>
  </div>
 </footer>
-<div class="dock" aria-label="Agendamento">
- <a class="btn wa" href="https://wa.me/5514991537159?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico%20e%20desejo%20marcar%20uma%20%2Apr%C3%A9-consulta%20online%2A" target="_blank" rel="noopener" aria-label="WhatsApp: pré-consulta on-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span><b>Pré-Consulta</b><small>On-line</small></span></a>
- <a class="btn wa" href="https://wa.me/5514991537159?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico%20e%20gostaria%20de%20agendar%20uma%20%2Aconsulta%20presencial%2A." target="_blank" rel="noopener" aria-label="WhatsApp: consulta presencial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span><b>Consulta</b><small>Presencial</small></span></a>
- <a class="btn wa" href="tel:+551434133727">Ligue e agende sua consulta</a>
-</div>
-<script>document.getElementById('ano').textContent=new Date().getFullYear()</script>
+<a class="fab" href="https://wa.me/5514991537159?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Dr.%20Am%C3%A9rico." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<script>var y=new Date().getFullYear();document.getElementById('ano').textContent=y;document.getElementById('ano2').textContent=y</script>
 </body>
 </html>
