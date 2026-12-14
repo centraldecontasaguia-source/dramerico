@@ -95,7 +95,7 @@ nav .btn:hover{color:#fff}
 .visit-txt ol{grid-column:2;grid-row:2}
 .visit-txt .cta{grid-column:2;grid-row:3}
 .visit-ph{grid-column:1;grid-row:1/3;position:relative;align-self:stretch;margin:0}
-.visit-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
+.visit-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% center;-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
 .visit ol{list-style:none;padding:0;counter-reset:s}
 .visit li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
 .visit li::before{content:counter(s);font:500 1.7rem Newsreader,Georgia,serif;color:var(--gold)}
@@ -141,7 +141,10 @@ footer{position:relative}
  nav a:not(.btn){display:none}
  .about,.contact{grid-template-columns:1fr;gap:36px}
  .visit .wrap{grid-template-columns:1fr;row-gap:28px}
- .visit-ph{grid-column:1;grid-row:auto;aspect-ratio:1056/949}
+ .visit-ph{grid-column:1;grid-row:auto;aspect-ratio:1171/864;order:2}
+ .visit-txt h2{order:1}
+ .visit-txt ol{order:3}
+ .visit-txt .cta{order:4}
  .visit-txt h2,.visit-txt ol,.visit-txt .cta{grid-column:1;grid-row:auto}
  .visit-ph img{-webkit-mask-image:none;mask-image:none;border-radius:0}
  .hero-main{grid-template-columns:96px 1fr;column-gap:18px;max-width:none;padding:32px 0 28px}
@@ -235,7 +238,7 @@ footer{position:relative}
 
 <section id="consulta" class="visit">
  <div class="wrap">
-  <figure class="visit-ph"><img src="img/consulta-dr.jpg" alt="Dr. Américo sorrindo, sentado à mesa do consultório" width="1056" height="949" loading="lazy"></figure>
+  <figure class="visit-ph"><img src="img/consulta-dr2.jpg" alt="Dr. Américo sorrindo, sentado à mesa do consultório" width="1171" height="864" loading="lazy"></figure>
   <div class="visit-txt">
    <h2>Como é a primeira consulta</h2>
    <ol>
