@@ -28,6 +28,18 @@
     {
       "source": "/abdominoplastia",
       "destination": "/abdominoplastia.html"
+    },
+    {
+      "source": "/aumento-de-mama",
+      "destination": "/aumento-de-mama.html"
+    },
+    {
+      "source": "/levantamento-de-mama",
+      "destination": "/levantamento-de-mama.html"
+    },
+    {
+      "source": "/reducao-de-mama",
+      "destination": "/reducao-de-mama.html"
     }
   ],
   "redirects": [
@@ -40,6 +52,36 @@
       "source": "/abdominoplastia/",
       "destination": "/abdominoplastia",
       "permanent": true
+    },
+    {
+      "source": "/aumento-de-mama/",
+      "destination": "/aumento-de-mama",
+      "permanent": true
+    },
+    {
+      "source": "/levantamento-de-mama/",
+      "destination": "/levantamento-de-mama",
+      "permanent": true
+    },
+    {
+      "source": "/reducao-de-mama/",
+      "destination": "/reducao-de-mama",
+      "permanent": true
+    },
+    {
+      "source": "/silicone",
+      "destination": "/aumento-de-mama",
+      "permanent": false
+    },
+    {
+      "source": "/mastopexia",
+      "destination": "/levantamento-de-mama",
+      "permanent": false
+    },
+    {
+      "source": "/mamoplastia-redutora",
+      "destination": "/reducao-de-mama",
+      "permanent": false
     }
   ]
 }
